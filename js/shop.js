@@ -4,7 +4,7 @@
   const by = id => P.find(p => p.id === id), I = 'assets/images/', MAX = S.ask ? 300 : 12, page = document.body.dataset.page, qs = new URLSearchParams(location.search), BAG = S.ask ? 'request' : 'bag';
   const gbp = n => new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' }).format(n), esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`), amt = n => S.ask ? '' : ' - ' + gbp(n);
   const TYPES = S.types, TAGS = S.tags || {}, PRICES = S.prices || {}, url = p => 'product.html?id=' + p.id, vs = p => p.v || [['', p.p]];
-  const cost = p => { const a = vs(p).map(v => v[1] || 0), m = Math.min(...a); if (S.ask && !m) return ''; return (a.some(x => x !== m) || (S.ask && !p.v) ? 'From ' : '') + gbp(m); };
+  const cost = p => { const a = vs(p).map(v => v[1] || 0), m = Math.min(...a); if (S.ask && !m) return ''; return (a.some(x => x !== m) || (S.ask && !p.v && !p.x) ? 'From ' : '') + gbp(m); };
   const im = (f, w = 640, h = w, alt = '', lazy = ' loading="lazy"') => `<img src="${I + f}" alt="${esc(alt)}" width="${w}" height="${h}"${lazy}>`, pic = (p, w, lazy) => im(p.i[0], w, w, '', lazy);
   const ic = { bag: '<path d="M5 8h14l1 13H4zM8.500 8V7a3.500 3.500 0 0 1 7 0v1"/>', menu: '<path d="M3 6h18M3 12h18M3 18h18"/>', l: '<path d="M15 5l-7 7 7 7"/>', r: '<path d="M9 5l7 7-7 7"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', f: '<path d="M3 7h18M6 12h12M10 17h4"/>' };
   const svg = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`, btn = (a, c = '') => `<a class="btn ${c}" href="${a[1]}">${esc(a[0])}</a>`;
